@@ -1,44 +1,61 @@
 # HisabWise
 
-HisabWise is a native Android application designed for expense tracking and management. It provides capabilities for both offline personal expense management and synchronized group expense sharing.
+An Android app for splitting expenses with friends and tracking your own.
+Group expenses stay in sync for everyone. Personal ones stay on your phone and work offline.
 
-## Download App
+![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?logo=kotlin&logoColor=white)
+![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?logo=jetpackcompose&logoColor=white)
+![Firebase](https://img.shields.io/badge/Firebase-Realtime%20Database-DD2C00?logo=firebase&logoColor=white)
+![Android](https://img.shields.io/badge/Android-8.0+-34A853?logo=android&logoColor=white)
 
-**[Download HisabWise APK](release/HisabWise.apk)**  
-*(Click to download and install directly on your Android device)*
+**[Download the APK](release/HisabWise.apk)** (Android 8.0 or newer)
 
-## Features
+## What it does
 
-- **Private Hisab (Offline Tracking):** Manage personal expenses locally on the device using Room Database for secure and fast data storage.
-- **Group Hisab (Shared Tracking):** Collaborate with multiple users to track shared expenses. The application automatically synchronizes data via Firebase and calculates optimal settlement amounts.
-- **Automated Split Calculations:** The system automatically computes expense distributions and provides a clear summary of outstanding balances among group members.
-- **Modern User Interface:** Built entirely with Jetpack Compose, utilizing Material Design 3 guidelines for a responsive and consistent user experience.
+| | Private Hisab | Group Hisab |
+| --- | --- | --- |
+| **For** | Your own spending | Trips, flats and shared bills |
+| **Stored** | On your phone, in Room | In Firebase, synced to every member |
+| **Offline** | Yes | Needs the internet to sync |
+| **Gives you** | A record of your entries | Each person's balance, and who should pay whom |
 
-## Technical Stack
+## How it is built
 
-- **UI Framework:** Jetpack Compose, Material Design 3
-- **Language:** Kotlin
-- **Architecture:** MVVM (Model-View-ViewModel)
-- **Dependency Injection:** Dagger-Hilt
-- **Local Storage:** Room Database, DataStore (User Preferences)
-- **Backend & Authentication:** Firebase Realtime Database, Firebase Authentication
-- **Asynchronous Operations:** Kotlin Coroutines & Flow
+```mermaid
+flowchart LR
+    UI["Screens<br/>Jetpack Compose"] --> VM["ViewModels<br/>state as Flow"] --> R["HisabRepository"]
+    R --> DB[("Room<br/>private entries")]
+    R --> FB[("Firebase<br/>group entries")]
+```
 
-## Getting Started
+| Part | Used |
+| --- | --- |
+| Interface | Jetpack Compose, Material Design 3 |
+| Architecture | MVVM with a repository |
+| Dependency injection | Dagger Hilt |
+| On the phone | Room, DataStore |
+| Online | Firebase Realtime Database and Authentication |
+| Background work | Kotlin Coroutines and Flow |
 
-### Prerequisites
-- Android Studio Ladybug (or newer)
-- JDK 17 or higher
+```
+app/src/main/java/com/arya/hisabwise/
+  data/     Room entities and DAO, Firebase service, repository
+  di/       Hilt module
+  ui/       one folder per screen: home, create, detail, entries, sign-in
+```
 
-### Installation
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/Aryapatel-007/HisabWise.git
-   ```
-2. Open the project in Android Studio.
-3. Add a valid `google-services.json` file inside the `app/` directory to enable Firebase functionality.
-4. Build and run the project.
+## Build it yourself
+
+You need Android Studio (Ladybug or newer) and JDK 17.
+
+```bash
+git clone https://github.com/Aryapatel-007/HisabWise.git
+```
+
+1. Open the project in Android Studio.
+2. Create a Firebase project and put its `google-services.json` in `app/`.
+3. Run it on a device or emulator.
 
 ## Contributing
 
-Contributions are welcome. Please open a Pull Request for any proposed changes or improvements.
+Pull requests are welcome.
